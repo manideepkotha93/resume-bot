@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brand accents</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 24px 28px; }
+  .grid { display:grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .sw { aspect-ratio: 1; border-radius: 12px; padding: 12px; display:flex; flex-direction:column; justify-content:space-between; font-family: var(--font-mono); font-size: 10px; }
+  .lbl { text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
+  .hex { font-weight: 600; font-size: 11px; }
+  .note { padding: 14px 0 0; color: var(--ink-3); font-size: 12px; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="sw" style="background:#E8C547;color:#14140F"><span class="lbl">pollen</span><span class="hex">#E8C547</span></div>
+    <div class="sw" style="background:#2D6A4F;color:#F7F5F0"><span class="lbl">fern</span><span class="hex">#2D6A4F</span></div>
+    <div class="sw" style="background:#4A6FA5;color:#F7F5F0"><span class="lbl">sky</span><span class="hex">#4A6FA5</span></div>
+    <div class="sw" style="background:#C2562A;color:#F7F5F0"><span class="lbl">rust</span><span class="hex">#C2562A</span></div>
+    <div class="sw" style="background:#1C9F7F;color:#F7F5F0"><span class="lbl">parrot</span><span class="hex">#1C9F7F</span></div>
+  </div>
+  <p class="note">Used <strong style="color:var(--ink)">one at a time</strong> per surface — never as a rainbow. Pick a heroic block; let neutrals carry everything else.</p>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shadow & elevation</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 28px 32px; display: flex; gap: 22px; justify-content: space-around; align-items: center; }
+  figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .card { width: 130px; height: 90px; background: var(--surface); border-radius: 12px; }
+  .none { border: 1px solid var(--border); }
+  .soft { box-shadow: 0 1px 0 rgba(20,20,15,0.04); border: 1px solid var(--border); }
+  .pop  { box-shadow: 0 12px 32px -8px rgba(20,20,16,0.12), 0 2px 4px rgba(20,20,16,0.04); }
+  .modal{ box-shadow: 0 24px 60px -16px rgba(20,20,16,0.20), 0 4px 8px rgba(20,20,16,0.06); }
+  figcaption { font-family: var(--font-mono); font-size: 10px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .08em; }
+  figcaption b { color: var(--ink); font-weight: 500; }
+</style>
+</head>
+<body>
+  <figure><div class="card none"></div><figcaption><b>none</b> · default</figcaption></figure>
+  <figure><div class="card soft"></div><figcaption><b>soft</b> · row hairline</figcaption></figure>
+  <figure><div class="card pop"></div><figcaption><b>pop</b> · popovers</figcaption></figure>
+  <figure><div class="card modal"></div><figcaption><b>modal</b> · dialogs</figcaption></figure>
+</body>
+</html>

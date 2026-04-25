@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paper & ink palette</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 24px 28px; }
+  .grid { display:grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .sw { aspect-ratio: 1.2; border-radius: 10px; padding: 10px; display:flex; flex-direction:column; justify-content:space-between; border:1px solid var(--border); font-family: var(--font-mono); font-size: 10px; }
+  .sw .name { color: var(--ink-3); text-transform: uppercase; letter-spacing: .08em; }
+  .sw .hex { color: var(--ink); font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="sw" style="background:#F7F5F0;color:#14140F"><span class="name">paper</span><span class="hex">#F7F5F0</span></div>
+    <div class="sw" style="background:#FFFFFF;color:#14140F"><span class="name">surface</span><span class="hex">#FFFFFF</span></div>
+    <div class="sw" style="background:#F1EEE6;color:#14140F"><span class="name">surface-2</span><span class="hex">#F1EEE6</span></div>
+    <div class="sw" style="background:#E9E5D9;color:#14140F"><span class="name">surface-3</span><span class="hex">#E9E5D9</span></div>
+    <div class="sw" style="background:#14140F;color:#F7F5F0;border-color:transparent"><span class="name" style="color:#8A8A7C">ink</span><span class="hex" style="color:#F7F5F0">#14140F</span></div>
+
+    <div class="sw" style="background:#2E2E26;color:#F7F5F0;border-color:transparent"><span class="name" style="color:#8A8A7C">ink-2</span><span class="hex" style="color:#F7F5F0">#2E2E26</span></div>
+    <div class="sw" style="background:#5A5A4F;color:#F7F5F0;border-color:transparent"><span class="name" style="color:#BDBBAF">ink-3</span><span class="hex" style="color:#F7F5F0">#5A5A4F</span></div>
+    <div class="sw" style="background:#8A8A7C;color:#14140F;border-color:transparent"><span class="name" style="color:#2E2E26">ink-4</span><span class="hex">#8A8A7C</span></div>
+    <div class="sw" style="background:#BDBBAF;color:#14140F;border-color:transparent"><span class="name" style="color:#2E2E26">ink-5</span><span class="hex">#BDBBAF</span></div>
+    <div class="sw" style="background:#0E0E0C;color:#F2EFE6;border-color:transparent"><span class="name" style="color:#9A968A">paper-dk</span><span class="hex" style="color:#F2EFE6">#0E0E0C</span></div>
+  </div>
+</body>
+</html>

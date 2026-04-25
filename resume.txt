@@ -1,0 +1,161 @@
+VENKATA NAGA MANIDEEP KOTHA
+
+AWS Certified Data Engineer & Analytics Specialist
+
+Brambleton, VA  |  (270) 293-7900  |  manideepkotha93@gmail.com  |  LinkedIn
+
+PROFESSIONAL SUMMARY
+
+Results-driven Senior Data Engineer with 9+ years of experience architecting and delivering cloud-native, high-volume data pipelines across enterprise-grade environments. Deep expertise in AWS data services (S3, Redshift, Glue, Lambda, Kinesis, EMR), Apache Spark/PySpark, and Python-based ETL automation. Hands-on experience with containerized workloads using Docker, AWS ECR, and ECS, and infrastructure-as-code using Terraform and GitLab CI/CD. Proven track record of reducing pipeline runtimes by up to 70%, cutting cloud costs by 50–80%, and enabling real-time analytics for 15M+ daily transactions. Currently building production RAG and LLM systems using pgvector, AWS Bedrock, and LangChain. Dual AWS-certified with hands-on experience at Fannie Mae and Vanguard.
+
+CORE COMPETENCIES
+
+Cloud-Native Data Architecture (AWS)
+
+Real-Time & Batch Pipeline Design
+
+Data Lake & Lakehouse Architecture
+
+Apache Spark / PySpark Development
+
+ETL/ELT Pipeline Engineering
+
+Data Governance & Compliance
+
+Performance Tuning & Cost Optimization
+
+Python Automation & Scripting
+
+Agile, CI/CD & DevOps Practices
+
+TECHNICAL SKILLS
+Cloud & AWS
+S3, Lambda, Redshift, Glue, Athena, Step Functions, CloudWatch, IAM, KMS, SNS, SQS, EC2, EMR, DynamoDB, Kinesis, Aurora PostgreSQL, CloudFormation, CodeCommit, CodePipeline
+Programming
+Python (Advanced), SQL, Java, JRuby, Bash/Shell, JSON, Gherkin
+Big Data
+Apache Spark, PySpark, Apache Hive, Apache Kafka / AWS Kinesis (equivalent streaming), HDFS, Hadoop, HBase, Sqoop, Apache Storm, Parquet, Avro, ORC
+ETL / Integration
+AWS Glue, AWS Glue Catalog, Informatica (legacy migration), Ab Initio (legacy migration), JDBC, Boto3, RESTful APIs, Pandas
+DevOps / CI/CD
+Terraform, Docker, AWS ECR, AWS ECS, GitLab CI/CD, Jenkins, Git, Bitbucket, SVN, Bamboo, Maven, Nexus, CodeCommit, CodePipeline
+Testing / QA
+Cucumber BDD, JRuby, Gherkin, Autosys, Unit Testing
+AI / ML & GenAI
+LangChain, RAG (Retrieval-Augmented Generation), pgvector, AWS Bedrock (Titan Embeddings, Llama), Claude (Anthropic), Vector Databases, Prompt Engineering, Semantic Search, HNSW Indexing
+Project Mgmt
+JIRA (Kanban/Scrum), Agile, Unix/Linux
+
+PROFESSIONAL EXPERIENCE
+
+	CGI Group | Data Engineer / Big Data Consultant	Mar 2020 – Present
+
+Client: Fannie Mae |  Reston, VA
+
+Key Responsibilities:
+
+Designed and deployed a high-throughput XML ingestion pipeline from Oracle to AWS Redshift processing 4+ TB using 50 parallel Python threads, reducing runtime from 3 weeks to 6 days (70% improvement) and cutting EC2 costs by 50%.
+
+Engineered a scalable real-time ingestion system for 15M+ daily Apigee API transactions using AWS Kinesis (Kafka-equivalent managed streaming), Lambda, S3, and Redshift, significantly improving data availability for downstream analytics and BI teams.
+
+Built config-driven, file-triggered PySpark transformation pipeline in AWS Glue with 100+ custom transformations designed for rapid scalability across multi-terabyte datasets.
+
+Developed Python-based Lambda functions integrated with S3, CloudWatch, and REST APIs to process JSON/Pandas data structures for seamless transformation and loading.
+
+Leveraged AWS Athena and Glue Data Catalog to query Parquet and Avro datasets in S3, streamlining semi-structured data access for analysts without requiring ETL.
+
+Orchestrated end-to-end data workflows using Apache Airflow, CloudWatch triggers, Cron, and AWS Step Functions to ensure reliable and fully automated pipeline execution.
+
+Integrated schema validation, structured logging, and alerting across ingestion workflows via AWS Glue and CloudWatch as part of enterprise data governance strategy.
+
+Secured data in motion and at rest using IAM roles, AWS KMS, and TLS, enforcing compliance with internal data protection and regulatory standards.
+
+Participated in architecture planning and design reviews for enterprise-wide data lakes and Redshift cluster configurations with cross-functional product and QA teams.
+
+Implemented CI/CD pipelines using AWS Code Commit, Code Pipeline, Bitbucket, and Jenkins in an Agile/Scrum delivery environment.
+
+Built and published Docker images to AWS Elastic Container Registry (ECR) using GitLab CI/CD pipelines, and provisioned containerized ECS jobs from those images to run scalable, on-demand data processing workloads.
+
+Authored Terraform scripts to provision and manage AWS infrastructure (ECR repositories, ECS task definitions, IAM roles, S3 buckets) as code, enforcing reproducible and auditable environment deployments.
+
+Architected a Document Intelligence & Summarization system using a RAG (Retrieval-Augmented Generation) pipeline — leveraging pgvector on PostgreSQL as the vector store, AWS Bedrock Titan Embeddings for semantic vector generation, and LangChain for multi-step LLM orchestration with Claude (Anthropic) and Bedrock-hosted Llama models.
+
+Built PySpark transformation jobs on AWS Glue to run data validation of production data from JSON to Redshift by validating each column in JSON to Redshift by applying the business logic.
+
+Implemented HNSW indexing and cosine similarity search in pgvector to support high-precision semantic retrieval, paired with prompt engineering and context window management for accurate LLM summarization outputs.
+
+Key Achievements:
+
+Reduced data ingestion timeline by ~70% through parallelism (50 threads) and pipeline automation.
+
+Achieved 50% reduction in EC2 processing costs by optimizing runtime logic and compute configurations.
+
+Delivered RAG system combining pgvector semantic search, AWS Bedrock Titan Embeddings, and LangChain-orchestrated LLMs (Claude + Llama) for enterprise-grade document intelligence and summarization.
+
+	Techno Bytes Inc. | Data Engineer / Application Developer	Aug 2019 – Mar 2020
+
+Client: The Vanguard Group Inc.  | Malvern, PA
+
+Built and maintained a high-throughput Data Lake on AWS using Kinesis (Kafka-equivalent managed event streaming), Lambda, SQS, SNS, and DynamoDB to support enterprise analytics use cases.
+
+Developed Python-based ETL pipelines leveraging Apache Spark and AWS tools to extract, transform, and load structured data into ThoughtSpot for BI consumption.
+
+Transformed Hive and DynamoDB datasets using Spark and Boto3, pushing curated results to DynamoDB with consistent schema enforcement.
+
+Implemented real-time streaming via DynamoDB Streams by building Lambda processors with custom JSON decoders to load events to S3.
+
+Designed custom Python functions to flatten complex nested JSON payloads, reducing Lambda execution time and eliminating external package dependencies.
+
+Authored CloudFormation templates for infrastructure provisioning including Lambda IAM policies and S3 stack configurations (Infrastructure as Code).
+
+Automated unit tests and validation scripts for Lambda and transformation logic to ensure consistent deployment quality and regression coverage.
+
+Liaised data scientists to provision and format S3 datasets for ML model training pipelines, reducing data wrangling overhead.
+
+Key Achievements:
+
+Reduced Lambda package sizes and execution time by 30% through lightweight, custom-built data parsers.
+
+Automated real-time DynamoDB-to-S3 ingestion pipeline to support ML model training workflows.
+
+	Techno Bytes Inc. | Application Developer Analyst / Application Developer	May 2016 – Jul 2019
+
+Client: Fannie Mae | Reston, VA
+
+Migrated 40+ TB of Oracle Data Mart content to AWS by architecting a scalable data lake infrastructure across 400+ Apache Hive tables, enabling centralized data access and reducing query latency.
+
+Replaced legacy Informatica and Ab Initio ETL tools with AWS-native services (S3, EMR, SNS, SQS), creating a modular, scalable data ingestion architecture.
+
+Led cost-efficient migration of the Hortonworks Data Lake from EC2-hosted infrastructure to fully cloud-native AWS (S3, Glue, EMR), resulting in ~80% reduction in EC2 compute expenditures.
+
+Built RESTful APIs to automate ingestion from local and Unix file systems into HDFS, enabling seamless integration of legacy sources into the enterprise data ecosystem.
+
+Developed advanced Spark applications using RDDs, Data Frames, and Spark SQL to enhance throughput and performance for business-critical data pipelines.
+
+Executed Spark-to-RDBMS data transfers using JDBC and Hive connectors to support batch analytics and relational database integration.
+
+Tuned Aurora PostgreSQL schemas and optimized table design for analytical workloads.
+
+Built SQS-to-Lambda integrations to consume and process event-driven messages with robust error handling and retry logic.
+
+Championed Infrastructure as Code adoption by introducing CloudFormation and shell-based automation scripts across the team.
+
+Mentored junior engineers on Spark concepts and data engineering best practices while fostering team knowledge sharing.
+
+Key Achievements:
+
+Consolidated fragmented enterprise pipelines into a governed, centralized AWS data lake reducing redundant datasets and accelerating business insights.
+
+Reduced infrastructure/operational costs ~80% by replacing EC2-hosted Hadoop with serverless and cloud-native AWS services.
+
+EDUCATION
+
+	M.Sc. Information Systems | Murray State University, Murray, KY	2015
+
+	B.Tech. Information Technology | GITAM University, Visakhapatnam, India	2014
+
+CERTIFICATIONS
+
+AWS Certified Data Engineer – Associate | Amazon Web Services
+
+AWS Certified Data Analytics – Specialty | Amazon Web Services

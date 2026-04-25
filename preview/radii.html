@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Radii</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 24px 32px; display: flex; gap: 18px; align-items: flex-end; justify-content: space-around; }
+  figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .box { width: 90px; height: 60px; background: var(--surface); border: 1px solid var(--border); }
+  figcaption { font-family: var(--font-mono); font-size: 10px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .08em; }
+  figcaption b { color: var(--ink); font-weight: 500; }
+</style>
+</head>
+<body>
+  <figure><div class="box" style="border-radius:6px"></div><figcaption>sm · <b>6</b></figcaption></figure>
+  <figure><div class="box" style="border-radius:12px"></div><figcaption>md · <b>12</b></figcaption></figure>
+  <figure><div class="box" style="border-radius:20px"></div><figcaption>lg · <b>20</b></figcaption></figure>
+  <figure><div class="box" style="border-radius:28px"></div><figcaption>xl · <b>28</b></figcaption></figure>
+  <figure><div class="box" style="border-radius:999px"></div><figcaption>pill · <b>999</b></figcaption></figure>
+</body>
+</html>

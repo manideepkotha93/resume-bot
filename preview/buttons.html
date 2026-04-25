@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buttons</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 28px 32px; }
+  .row { display:flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .btn {
+    font-family: var(--font-display); font-weight: 500; font-size: 14px;
+    padding: 10px 18px; border-radius: 8px; border: 1px solid transparent;
+    cursor: pointer; transition: all 200ms var(--ease-out); letter-spacing: -.005em;
+  }
+  .primary { background: var(--ink); color: var(--paper); }
+  .primary:hover { background: #2E2E26; }
+  .accent { background: var(--accent-pollen); color: var(--ink); }
+  .accent:hover { filter: brightness(.95); }
+  .ghost { background: transparent; color: var(--ink); border-color: var(--border-2); }
+  .ghost:hover { background: var(--surface-2); border-color: var(--ink); }
+  .text { background: transparent; color: var(--ink); border-bottom: 1px solid var(--border-2); border-radius: 0; padding: 4px 0; }
+  .text:hover { border-bottom-color: var(--ink); }
+  .lbl { font-family: var(--font-mono); font-size: 10px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .08em; width: 70px; }
+  .small { padding: 6px 12px; font-size: 12px; border-radius: 6px; }
+</style>
+</head>
+<body>
+  <div class="row"><span class="lbl">primary</span><button class="btn primary">Get started</button><button class="btn primary">Sign in</button><button class="btn primary small">Save</button></div>
+  <div class="row"><span class="lbl">accent</span><button class="btn accent">Try LangSmith</button><button class="btn accent small">Run eval</button></div>
+  <div class="row"><span class="lbl">ghost</span><button class="btn ghost">Read the docs</button><button class="btn ghost small">Cancel</button></div>
+  <div class="row"><span class="lbl">text</span><button class="btn text">View changelog →</button></div>
+</body>
+</html>

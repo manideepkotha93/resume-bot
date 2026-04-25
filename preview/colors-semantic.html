@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Semantic colors</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 24px 28px; }
+  .grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .sw { aspect-ratio: 1.05; border-radius: 12px; padding: 12px; display:flex; flex-direction:column; justify-content:space-between; font-family: var(--font-mono); font-size: 10px; color: #F7F5F0; }
+  .lbl { text-transform: uppercase; letter-spacing: .08em; opacity: .8; }
+  .hex { font-weight: 600; font-size: 11px; }
+  .examples { display:flex; gap: 10px; padding-top: 14px; flex-wrap: wrap; }
+  .chip { padding: 4px 10px; border-radius: 999px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="sw" style="background:#2D6A4F"><span class="lbl">success</span><span class="hex">#2D6A4F</span></div>
+    <div class="sw" style="background:#B8860B"><span class="lbl">warning</span><span class="hex">#B8860B</span></div>
+    <div class="sw" style="background:#B23A2A"><span class="lbl">danger</span><span class="hex">#B23A2A</span></div>
+    <div class="sw" style="background:#4A6FA5"><span class="lbl">info</span><span class="hex">#4A6FA5</span></div>
+  </div>
+  <div class="examples">
+    <span class="chip" style="background:rgba(45,106,79,0.10);color:#1F4D38">passed · 482</span>
+    <span class="chip" style="background:rgba(184,134,11,0.10);color:#7a5908">latency · 3.2s</span>
+    <span class="chip" style="background:rgba(178,58,42,0.10);color:#8A2B1F">failed · 12</span>
+    <span class="chip" style="background:rgba(74,111,165,0.10);color:#345080">pending · 4</span>
+  </div>
+</body>
+</html>

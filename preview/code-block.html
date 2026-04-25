@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Code block</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 22px 32px; }
+  .codewrap { background: var(--ink); border-radius: 12px; overflow: hidden; }
+  .codebar { display:flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #1E1E18; color: #BDBBAF; font-family: var(--font-mono); font-size: 11px; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .codebar .copy { background: transparent; border: 1px solid rgba(255,255,255,.15); color: #F2EFE6; padding: 3px 9px; border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 10px; }
+  pre { margin: 0; padding: 18px 18px; background: var(--ink); color: #F2EFE6; font-size: 13px; line-height: 1.6; overflow: auto; border-radius: 0; }
+  .kw { color: #E8C547; }
+  .str { color: #2D6A4F; }
+  .fn { color: #8FB1D8; }
+  .com { color: #6B675C; }
+</style>
+</head>
+<body>
+  <div class="codewrap">
+    <div class="codebar"><span>python</span><button class="copy">Copy</button></div>
+<pre><span class="com"># Trace every step automatically</span>
+<span class="kw">from</span> langchain.chat_models <span class="kw">import</span> init_chat_model
+<span class="kw">from</span> langsmith <span class="kw">import</span> traceable
+
+model = <span class="fn">init_chat_model</span>(<span class="str">"gpt-5"</span>, temperature=<span class="kw">0</span>)
+
+<span class="kw">@traceable</span>
+<span class="kw">def</span> <span class="fn">answer</span>(question: <span class="kw">str</span>) -> <span class="kw">str</span>:
+    <span class="kw">return</span> model.<span class="fn">invoke</span>(question).content</pre>
+  </div>
+</body>
+</html>

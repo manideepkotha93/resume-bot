@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trace tree</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 20px 28px; font-family: var(--font-mono); font-size: 12px; }
+  .row { display: grid; grid-template-columns: 24px 1fr 80px 60px; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); }
+  .name { color: var(--ink); }
+  .name .indent { color: var(--ink-4); }
+  .lat { color: var(--ink-3); text-align: right; }
+  .tok { color: var(--ink-3); text-align: right; }
+  .ico { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .chain { background: var(--accent-fern); }
+  .llm   { background: var(--accent-pollen); }
+  .tool  { background: var(--accent-sky); }
+  .err   { background: var(--danger); }
+</style>
+</head>
+<body>
+  <div class="row"><span class="ico chain"></span><span class="name">RunnableSequence</span><span class="lat">2.41s</span><span class="tok">1,402</span></div>
+  <div class="row"><span class="ico llm"></span><span class="name"><span class="indent">└─</span> ChatOpenAI · gpt-5</span><span class="lat">1.82s</span><span class="tok">980</span></div>
+  <div class="row"><span class="ico tool"></span><span class="name"><span class="indent">└─</span> retrieve_docs</span><span class="lat">340ms</span><span class="tok">—</span></div>
+  <div class="row"><span class="ico llm"></span><span class="name"><span class="indent">&nbsp;&nbsp;&nbsp;└─</span> ChatOpenAI · gpt-5-mini</span><span class="lat">218ms</span><span class="tok">412</span></div>
+  <div class="row"><span class="ico err"></span><span class="name"><span class="indent">└─</span> tool_validate · failed</span><span class="lat">12ms</span><span class="tok">—</span></div>
+</body>
+</html>

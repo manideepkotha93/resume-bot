@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manideep Kotha — Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:           #0a0e0d;
+    --bg-2:         #0f1413;
+    --panel:        #111817;
+    --panel-2:      #161e1d;
+    --border:       rgba(120, 255, 200, 0.08);
+    --border-2:     rgba(120, 255, 200, 0.16);
+    --fg:           #d6e6df;
+    --fg-2:         #9bb5ad;
+    --fg-3:         #6a8a82;
+    --accent:       #4ade80;
+    --accent-soft:  rgba(74, 222, 128, 0.12);
+    --accent-glow:  rgba(74, 222, 128, 0.35);
+    --amber:        #fbbf24;
+    --magenta:      #f472b6;
+    --cyan:         #22d3ee;
+    --danger:       #f87171;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  [data-theme="light"] {
+    --bg:           #f4f1ea;
+    --bg-2:         #ebe7dc;
+    --panel:        #ffffff;
+    --panel-2:      #f7f4ec;
+    --border:       rgba(20, 30, 25, 0.10);
+    --border-2:     rgba(20, 30, 25, 0.18);
+    --fg:           #1a1f1c;
+    --fg-2:         #4a564f;
+    --fg-3:         #788477;
+    --accent:       #0f7a3e;
+    --accent-soft:  rgba(15, 122, 62, 0.10);
+    --accent-glow:  rgba(15, 122, 62, 0.25);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 240ms ease, color 240ms ease;
+  }
+
+  /* subtle scanline + grid backdrop (dark only) */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: .55;
+    pointer-events: none;
+    z-index: 0;
+    mask-image: radial-gradient(circle at 50% 30%, black 30%, transparent 80%);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ========== TOPBAR ========== */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 28px;
+    max-width: 1200px; margin: 0 auto;
+    position: relative; z-index: 5;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 13px; font-weight: 600;
+    color: var(--fg);
+  }
+  .brand-dot {
+    width: 10px; height: 10px; border-radius: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .6; transform: scale(.85); }
+  }
+  .brand-path { color: var(--fg-3); }
+  .brand-path b { color: var(--fg); font-weight: 600; }
+  .topbar-actions { display: flex; gap: 8px; align-items: center; }
+  .iconbtn {
+    background: transparent; color: var(--fg-2); border: 1px solid var(--border-2);
+    width: 36px; height: 36px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 180ms ease;
+    font-family: var(--mono);
+  }
+  .iconbtn:hover { color: var(--fg); border-color: var(--accent); background: var(--accent-soft); }
+  .iconbtn svg { width: 16px; height: 16px; }
+
+  /* ========== HERO ========== */
+  .hero {
+    text-align: left;
+    padding: 24px 0 32px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-bottom: 20px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 24px; height: 1px; background: var(--accent);
+  }
+  h1.name {
+    font-family: var(--sans);
+    font-size: clamp(40px, 6vw, 76px);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    margin: 0 0 12px;
+    color: var(--fg);
+  }
+  h1.name .accent { color: var(--accent); }
+  .tagline {
+    font-family: var(--mono);
+    font-size: clamp(14px, 1.4vw, 17px);
+    color: var(--fg-2);
+    margin: 0 0 24px;
+  }
+  .tagline .cursor { display: inline-block; width: 9px; height: 1.05em; background: var(--accent); vertical-align: -2px; margin-left: 2px; animation: blink 1.05s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .quick-stats {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 28px;
+  }
+  .stat-chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 5px 11px;
+    border: 1px solid var(--border-2);
+    border-radius: 999px;
+    color: var(--fg-2);
+    background: var(--panel);
+  }
+  .stat-chip b { color: var(--fg); font-weight: 600; }
+
+  .hero-actions {
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .btn {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 180ms ease;
+    display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none;
+  }
+  .btn svg { width: 14px; height: 14px; }
+  .btn-primary { background: var(--accent); color: var(--bg); }
+  .btn-primary:hover { box-shadow: 0 0 24px var(--accent-glow); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--fg); border-color: var(--border-2); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ========== CHAT TERMINAL ========== */
+  .chat-window {
+    background: var(--panel);
+    border: 1px solid var(--border-2);
+    border-radius: 14px;
+    margin: 28px 0 56px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px -20px rgba(0,0,0,.5), 0 0 0 1px var(--accent-soft);
+  }
+  .chat-titlebar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--fg-3);
+  }
+  .traffic { display: flex; gap: 6px; margin-right: 6px; }
+  .traffic span { width: 11px; height: 11px; border-radius: 999px; background: var(--border-2); }
+  .traffic span:nth-child(1) { background: #ff5f57; }
+  .traffic span:nth-child(2) { background: #febc2e; }
+  .traffic span:nth-child(3) { background: #28c840; }
+  .chat-title-text { flex: 1; text-align: center; }
+  .chat-title-text b { color: var(--fg); }
+  .chat-status {
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .chat-status-dot {
+    width: 6px; height: 6px; border-radius: 999px; background: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+  }
+
+  .chat-body {
+    padding: 20px 24px;
+    min-height: 360px;
+    max-height: 540px;
+    overflow-y: auto;
+    font-family: var(--sans);
+    font-size: 14.5px;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+  }
+  .chat-body::-webkit-scrollbar { width: 8px; }
+  .chat-body::-webkit-scrollbar-track { background: transparent; }
+  .chat-body::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 999px; }
+
+  .msg {
+    margin-bottom: 18px;
+    display: flex;
+    gap: 12px;
+    animation: msgIn 320ms cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .msg-prefix {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--fg-3);
+    flex-shrink: 0;
+    width: 80px;
+    padding-top: 2px;
+    user-select: none;
+  }
+  .msg-prefix.user { color: var(--cyan); }
+  .msg-prefix.bot { color: var(--accent); }
+  .msg-prefix.sys { color: var(--amber); }
+  .msg-body { flex: 1; min-width: 0; color: var(--fg); }
+  .msg-body p { margin: 0 0 8px; }
+  .msg-body p:last-child { margin-bottom: 0; }
+  .msg-body code {
+    font-family: var(--mono);
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: .88em;
+  }
+  .msg-body ul { margin: 6px 0 8px; padding-left: 20px; }
+  .msg-body li { margin-bottom: 4px; }
+
+  .typing { display: inline-flex; gap: 4px; align-items: center; }
+  .typing span { width: 6px; height: 6px; border-radius: 999px; background: var(--accent); animation: typing 1.2s ease-in-out infinite; }
+  .typing span:nth-child(2) { animation-delay: .15s; }
+  .typing span:nth-child(3) { animation-delay: .3s; }
+  @keyframes typing {
+    0%, 80%, 100% { opacity: .3; transform: translateY(0); }
+    40% { opacity: 1; transform: translateY(-3px); }
+  }
+
+  /* ========== SUGGESTED PROMPTS ========== */
+  .suggested {
+    padding: 0 24px 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+  .suggested-label {
+    grid-column: 1 / -1;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--fg-3);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    margin-bottom: 4px;
+  }
+  .prompt-chip {
+    background: transparent;
+    border: 1px solid var(--border-2);
+    color: var(--fg-2);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 180ms ease;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .prompt-chip:hover {
+    border-color: var(--accent);
+    color: var(--fg);
+    background: var(--accent-soft);
+    transform: translateY(-1px);
+  }
+  .prompt-chip::before {
+    content: '→';
+    color: var(--accent);
+    font-family: var(--mono);
+    flex-shrink: 0;
+  }
+
+  /* ========== INPUT ========== */
+  .chat-inputbar {
+    border-top: 1px solid var(--border);
+    padding: 14px 16px;
+    display: flex; align-items: center; gap: 10px;
+    background: var(--panel-2);
+  }
+  .chat-prompt-glyph {
+    font-family: var(--mono); font-size: 14px; color: var(--accent);
+    user-select: none;
+  }
+  .chat-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--fg);
+    font-family: var(--mono);
+    font-size: 14px;
+    padding: 6px 0;
+  }
+  .chat-input::placeholder { color: var(--fg-3); }
+  .send-btn {
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: all 180ms ease;
+  }
+  .send-btn:hover { box-shadow: 0 0 16px var(--accent-glow); }
+  .send-btn:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+  .send-btn svg { width: 14px; height: 14px; }
+
+  /* ========== SECTIONS ========== */
+  section { padding: 64px 0; position: relative; z-index: 1; }
+  .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 32px; }
+  .section-head h2 {
+    font-family: var(--sans);
+    font-size: clamp(28px, 3.4vw, 40px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin: 0;
+    color: var(--fg);
+  }
+  .section-head .num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: .12em;
+  }
+  .section-head .rule { flex: 1; height: 1px; background: var(--border-2); align-self: center; }
+
+  /* ========== PROJECTS ========== */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .project-card {
+    background: var(--panel);
+    border: 1px solid var(--border-2);
+    border-radius: 12px;
+    padding: 22px;
+    transition: all 240ms ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px -8px rgba(0,0,0,.4), 0 0 0 1px var(--accent-soft);
+  }
+  .project-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at top right, var(--accent-soft) 0%, transparent 50%);
+    opacity: 0; transition: opacity 300ms ease;
+    pointer-events: none;
+  }
+  .project-card:hover::after { opacity: 1; }
+  .project-tag {
+    font-family: var(--mono); font-size: 10px;
+    color: var(--accent); text-transform: uppercase; letter-spacing: .12em;
+    margin-bottom: 10px; display: inline-block;
+  }
+  .project-card h3 {
+    font-family: var(--sans);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -.015em;
+    margin: 0 0 8px;
+    color: var(--fg);
+  }
+  .project-card p {
+    font-size: 13.5px;
+    color: var(--fg-2);
+    margin: 0 0 16px;
+    line-height: 1.5;
+  }
+  .project-meta {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .project-meta span {
+    font-family: var(--mono); font-size: 10px;
+    color: var(--fg-3);
+    padding: 3px 8px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  .project-impact {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  /* ========== CONTACT ========== */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 720px) {
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+  .contact-info {
+    background: var(--panel);
+    border: 1px solid var(--border-2);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .contact-info h3 {
+    font-family: var(--sans);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 18px;
+    color: var(--fg);
+  }
+  .contact-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--fg-2);
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-row:hover { color: var(--accent); }
+  .contact-row svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
+  .contact-row .label { color: var(--fg-3); width: 80px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+  .contact-row .value { flex: 1; color: inherit; }
+
+  .contact-form {
+    background: var(--panel);
+    border: 1px solid var(--border-2);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .contact-form h3 {
+    font-family: var(--sans); font-size: 18px; font-weight: 600;
+    margin: 0 0 18px; color: var(--fg);
+  }
+  .contact-form label {
+    display: block;
+    font-family: var(--mono); font-size: 10px;
+    color: var(--fg-3); text-transform: uppercase; letter-spacing: .1em;
+    margin-bottom: 6px; margin-top: 12px;
+  }
+  .contact-form label:first-of-type { margin-top: 0; }
+  .contact-form input, .contact-form textarea {
+    width: 100%;
+    background: var(--bg-2);
+    border: 1px solid var(--border-2);
+    border-radius: 8px;
+    color: var(--fg);
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 180ms ease;
+  }
+  .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); }
+  .contact-form textarea { resize: vertical; min-height: 90px; }
+  .contact-form .btn-primary { width: 100%; justify-content: center; margin-top: 16px; }
+
+  /* ========== FOOTER ========== */
+  footer {
+    padding: 28px 0;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--fg-3);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    max-width: 1200px; margin: 0 auto; padding-left: 28px; padding-right: 28px;
+  }
+  .footer-socials { display: flex; gap: 6px; }
+  .footer-socials a {
+    width: 30px; height: 30px; border-radius: 6px;
+    border: 1px solid var(--border-2);
+    color: var(--fg-2);
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: all 180ms ease;
+  }
+  .footer-socials a:hover { color: var(--accent); border-color: var(--accent); }
+  .footer-socials svg { width: 14px; height: 14px; }
+
+  @media (max-width: 720px) {
+    .topbar { padding: 16px 20px; }
+    .container { padding: 0 20px; }
+    .hero { padding: 16px 0 24px; }
+    .chat-body { padding: 16px; max-height: 400px; }
+    .msg-prefix { width: 56px; font-size: 11px; }
+    .suggested { padding: 14px 16px 16px; grid-template-columns: 1fr; }
+    section { padding: 48px 0; }
+    footer { padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <span class="brand-path">~/<b>manideep</b>/portfolio</span>
+  </div>
+  <div class="topbar-actions">
+    <button class="iconbtn" id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+      <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <a class="iconbtn" href="assets/Manideep_Kotha_Resume.docx" download title="Download resume" aria-label="Download resume">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    </a>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero" style="padding-top: 16px;">
+    <div class="eyebrow">Available for senior data engineering roles</div>
+    <h1 class="name">Venkata Naga<br>Manideep Kotha<span class="accent">.</span></h1>
+    <p class="tagline" id="tagline-text"></p>
+
+    <div class="quick-stats">
+      <span class="stat-chip"><b>9+ yrs</b> data engineering</span>
+      <span class="stat-chip"><b>AWS</b> dual-certified</span>
+      <span class="stat-chip"><b>Spark / PySpark</b></span>
+      <span class="stat-chip"><b>RAG · LangChain · Bedrock</b></span>
+      <span class="stat-chip"><b>Fannie Mae</b> · Vanguard</span>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#chat">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Ask my resume
+      </a>
+      <a class="btn btn-ghost" href="assets/Manideep_Kotha_Resume.docx" download>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download resume
+      </a>
+    </div>
+  </section>
+
+  <!-- CHAT -->
+  <section id="chat" style="padding-top: 0;">
+    <div class="chat-window">
+      <div class="chat-titlebar">
+        <div class="traffic"><span></span><span></span><span></span></div>
+        <div class="chat-title-text"><b>manideep@portfolio</b>:~/chat — zsh</div>
+        <div class="chat-status"><span class="chat-status-dot"></span>online</div>
+      </div>
+
+      <div class="chat-body" id="chat-body">
+        <div class="msg">
+          <div class="msg-prefix sys">[system]</div>
+          <div class="msg-body">
+            <p>Hi — I'm Manideep's resume bot. Ask me anything about his 9+ years building data pipelines, his AWS work at Fannie Mae and Vanguard, or his recent RAG / LangChain projects.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="suggested" id="suggested">
+        <div class="suggested-label">try asking</div>
+        <button class="prompt-chip" data-prompt="What's your experience with AWS and what services have you used in production?">AWS experience &amp; services in production</button>
+        <button class="prompt-chip" data-prompt="Tell me about a project where you reduced cost or improved performance significantly.">A project with big cost / perf wins</button>
+        <button class="prompt-chip" data-prompt="What have you built with LangChain, RAG and AWS Bedrock?">LangChain, RAG &amp; Bedrock work</button>
+        <button class="prompt-chip" data-prompt="What kind of role are you looking for next?">What role are you looking for?</button>
+      </div>
+
+      <form class="chat-inputbar" id="chat-form">
+        <span class="chat-prompt-glyph">$</span>
+        <input class="chat-input" id="chat-input" type="text" autocomplete="off" placeholder="ask me anything about my background…">
+        <button class="send-btn" id="send-btn" type="submit" aria-label="Send">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-head">
+      <span class="num">02 //</span>
+      <h2>Recent work</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="projects-grid" id="projects-grid"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-head">
+      <span class="num">03 //</span>
+      <h2>Get in touch</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Channels</h3>
+        <a class="contact-row" href="mailto:manideepkotha93@gmail.com">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span class="label">email</span>
+          <span class="value">manideepkotha93@gmail.com</span>
+        </a>
+        <a class="contact-row" href="tel:+12702937900">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="label">phone</span>
+          <span class="value">(270) 293-7900</span>
+        </a>
+        <div class="contact-row">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="label">based in</span>
+          <span class="value">Brambleton, VA</span>
+        </div>
+        <a class="contact-row" href="https://www.linkedin.com/" target="_blank" rel="noopener">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          <span class="label">linkedin</span>
+          <span class="value">/in/manideep-kotha</span>
+        </a>
+        <a class="contact-row" href="https://github.com/manideepkotha93" target="_blank" rel="noopener">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          <span class="label">github</span>
+          <span class="value">@manideepkotha93</span>
+        </a>
+        <a class="contact-row" href="https://x.com/" target="_blank" rel="noopener">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21.5l-7.45 8.51L23 22h-6.812l-5.34-6.93L4.7 22H1.444l7.97-9.103L1 2h6.97l4.83 6.36L18.244 2zm-1.193 18h1.83L7.04 4H5.07L17.05 20z"/></svg>
+          <span class="label">x / twitter</span>
+          <span class="value">@manideepkotha</span>
+        </a>
+      </div>
+
+      <form class="contact-form" id="contact-form">
+        <h3>Send a message</h3>
+        <label for="cf-name">Name</label>
+        <input id="cf-name" type="text" required placeholder="Jane Recruiter">
+        <label for="cf-email">Email</label>
+        <input id="cf-email" type="email" required placeholder="jane@company.com">
+        <label for="cf-msg">Message</label>
+        <textarea id="cf-msg" required placeholder="Hey Manideep — we're hiring a senior data engineer…"></textarea>
+        <button class="btn btn-primary" type="submit">
+          Send message
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>© 2026 · Built with Claude · <span style="color:var(--accent)">●</span> live</div>
+  <div class="footer-socials">
+    <a href="https://github.com/manideepkotha93" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <a href="mailto:manideepkotha93@gmail.com" aria-label="Email">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </a>
+  </div>
+</footer>
+
+<!-- Resume content as system context for the bot -->
+<script type="application/json" id="resume-data">
+{
+  "name": "Venkata Naga Manideep Kotha",
+  "title": "AWS Certified Data Engineer & Analytics Specialist",
+  "location": "Brambleton, VA",
+  "phone": "(270) 293-7900",
+  "email": "manideepkotha93@gmail.com",
+  "summary": "Results-driven Senior Data Engineer with 9+ years of experience architecting and delivering cloud-native, high-volume data pipelines across enterprise-grade environments. Deep expertise in AWS data services (S3, Redshift, Glue, Lambda, Kinesis, EMR), Apache Spark/PySpark, and Python-based ETL automation. Hands-on experience with containerized workloads using Docker, AWS ECR, and ECS, and infrastructure-as-code using Terraform and GitLab CI/CD. Proven track record of reducing pipeline runtimes by up to 70%, cutting cloud costs by 50–80%, and enabling real-time analytics for 15M+ daily transactions. Currently building production RAG and LLM systems using pgvector, AWS Bedrock, and LangChain. Dual AWS-certified with hands-on experience at Fannie Mae and Vanguard.",
+  "skills": {
+    "Cloud & AWS": ["S3","Lambda","Redshift","Glue","Athena","Step Functions","CloudWatch","IAM","KMS","SNS","SQS","EC2","EMR","DynamoDB","Kinesis","Aurora PostgreSQL","CloudFormation","CodeCommit","CodePipeline"],
+    "Programming": ["Python (Advanced)","SQL","Java","JRuby","Bash/Shell","JSON","Gherkin"],
+    "Big Data": ["Apache Spark","PySpark","Apache Hive","Apache Kafka / AWS Kinesis","HDFS","Hadoop","HBase","Sqoop","Apache Storm","Parquet","Avro","ORC"],
+    "ETL / Integration": ["AWS Glue","AWS Glue Catalog","Informatica (legacy migration)","Ab Initio (legacy migration)","JDBC","Boto3","RESTful APIs","Pandas"],
+    "DevOps / CI/CD": ["Terraform","Docker","AWS ECR","AWS ECS","GitLab CI/CD","Jenkins","Git","Bitbucket","Maven","CodeCommit","CodePipeline"],
+    "AI / ML & GenAI": ["LangChain","RAG","pgvector","AWS Bedrock (Titan Embeddings, Llama)","Claude (Anthropic)","Vector Databases","Prompt Engineering","Semantic Search","HNSW Indexing"]
+  },
+  "experience": [
+    {
+      "company": "CGI Group",
+      "client": "Fannie Mae, Reston, VA",
+      "role": "Data Engineer / Big Data Consultant",
+      "dates": "Mar 2020 – Present",
+      "highlights": [
+        "Designed and deployed a high-throughput XML ingestion pipeline from Oracle to AWS Redshift processing 4+ TB using 50 parallel Python threads — reduced runtime from 3 weeks to 6 days (70% improvement) and cut EC2 costs by 50%.",
+        "Engineered a real-time ingestion system for 15M+ daily Apigee API transactions using AWS Kinesis, Lambda, S3 and Redshift.",
+        "Built a config-driven, file-triggered PySpark transformation pipeline in AWS Glue with 100+ custom transformations.",
+        "Developed Python-based Lambda functions integrated with S3, CloudWatch and REST APIs for JSON/Pandas data structures.",
+        "Used AWS Athena and Glue Data Catalog to query Parquet/Avro datasets in S3 directly.",
+        "Orchestrated workflows with Apache Airflow, CloudWatch, Cron and AWS Step Functions.",
+        "Architected a Document Intelligence & Summarization RAG pipeline using pgvector on PostgreSQL, AWS Bedrock Titan Embeddings, and LangChain orchestrating Claude (Anthropic) and Bedrock-hosted Llama models.",
+        "Implemented HNSW indexing and cosine similarity search in pgvector for high-precision semantic retrieval.",
+        "Containerized workloads with Docker, AWS ECR and ECS; provisioned infra with Terraform and GitLab CI/CD."
+      ]
+    },
+    {
+      "company": "Techno Bytes Inc.",
+      "client": "The Vanguard Group, Malvern, PA",
+      "role": "Data Engineer / Application Developer",
+      "dates": "Aug 2019 – Mar 2020",
+      "highlights": [
+        "Built a high-throughput Data Lake on AWS using Kinesis, Lambda, SQS, SNS and DynamoDB for enterprise analytics.",
+        "Developed Python-based ETL pipelines using Apache Spark and AWS to load curated data into ThoughtSpot for BI.",
+        "Implemented real-time DynamoDB Streams → Lambda → S3 ingestion with custom JSON decoders.",
+        "Authored CloudFormation templates for IaC of Lambda, IAM and S3 stacks.",
+        "Reduced Lambda package sizes and execution time by 30% with lightweight custom data parsers."
+      ]
+    },
+    {
+      "company": "Techno Bytes Inc.",
+      "client": "Fannie Mae, Reston, VA",
+      "role": "Application Developer Analyst",
+      "dates": "May 2016 – Jul 2019",
+      "highlights": [
+        "Migrated 40+ TB of Oracle Data Mart content to AWS, architecting a data lake across 400+ Apache Hive tables.",
+        "Replaced legacy Informatica and Ab Initio ETL tools with AWS-native services (S3, EMR, SNS, SQS).",
+        "Led migration of Hortonworks Data Lake from EC2-hosted infra to fully cloud-native AWS — ~80% reduction in EC2 compute spend.",
+        "Built RESTful APIs to automate ingestion from local and Unix file systems into HDFS.",
+        "Developed Spark applications using RDDs, DataFrames and Spark SQL for business-critical pipelines.",
+        "Mentored junior engineers on Spark and data engineering best practices."
+      ]
+    }
+  ],
+  "education": [
+    "M.Sc. Information Systems — Murray State University, Murray, KY (2015)",
+    "B.Tech. Information Technology — GITAM University, Visakhapatnam, India (2014)"
+  ],
+  "certifications": [
+    "AWS Certified Data Engineer – Associate",
+    "AWS Certified Data Analytics – Specialty"
+  ]
+}
+</script>
+
+<script type="application/json" id="projects-data">
+[
+  {
+    "tag": "RAG · GenAI",
+    "title": "Document Intelligence & Summarization",
+    "impact": "Production RAG · Bedrock + LangChain",
+    "blurb": "Architected an enterprise RAG pipeline using pgvector + HNSW indexing on PostgreSQL, AWS Bedrock Titan Embeddings, and LangChain orchestrating Claude and Bedrock-hosted Llama for multi-step summarization.",
+    "stack": ["LangChain","pgvector","Bedrock","Claude","Llama"]
+  },
+  {
+    "tag": "Streaming · AWS",
+    "title": "Real-time Apigee Ingestion",
+    "impact": "15M+ daily transactions",
+    "blurb": "Built a Kinesis → Lambda → S3 → Redshift pipeline processing 15M+ Apigee API transactions per day, with schema validation and CloudWatch-driven alerting for downstream BI.",
+    "stack": ["Kinesis","Lambda","Redshift","S3"]
+  },
+  {
+    "tag": "ETL · Performance",
+    "title": "XML → Redshift @ 4 TB",
+    "impact": "70% faster · 50% cheaper",
+    "blurb": "High-throughput Oracle-to-Redshift ingestion of 4+ TB of XML using 50 parallel Python threads — runtime cut from 3 weeks to 6 days, EC2 cost halved.",
+    "stack": ["Python","Redshift","EC2","Boto3"]
+  },
+  {
+    "tag": "Migration · IaC",
+    "title": "Hortonworks → AWS Native",
+    "impact": "~80% EC2 cost reduction",
+    "blurb": "Led migration of an EC2-hosted Hortonworks data lake to fully cloud-native AWS (S3, Glue, EMR), with CloudFormation IaC and shell automation.",
+    "stack": ["EMR","Glue","S3","CloudFormation"]
+  },
+  {
+    "tag": "Spark · PySpark",
+    "title": "Config-driven Glue Transformer",
+    "impact": "100+ custom transformations",
+    "blurb": "File-triggered PySpark pipeline on AWS Glue with 100+ pluggable transformations, scaling across multi-terabyte datasets without code changes.",
+    "stack": ["PySpark","Glue","Airflow","Step Functions"]
+  },
+  {
+    "tag": "Data Lake",
+    "title": "Vanguard Streaming Lake",
+    "impact": "Lambda payloads −30%",
+    "blurb": "Designed a high-throughput Data Lake on AWS using Kinesis, Lambda, SQS/SNS and DynamoDB; custom flatteners cut Lambda payload + execution by 30%.",
+    "stack": ["Kinesis","Lambda","DynamoDB","SQS"]
+  }
+]
+</script>
+
+<script src="app.js"></script>
+</body>
+</html>

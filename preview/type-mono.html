@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mono & code</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 22px 32px; }
+  .eyebrow { display: inline-block; margin-bottom: 16px; }
+  .row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .row span { font-family: var(--font-mono); }
+  pre { margin: 0; font-size: 13px; }
+  .tag { font-family: var(--font-mono); font-size: 10px; color: var(--ink-3); letter-spacing: .08em; text-transform: uppercase; width: 100px; }
+</style>
+</head>
+<body>
+  <div class="row"><span class="tag">eyebrow</span><span class="eyebrow" style="margin:0;">OBSERVABILITY</span><span class="eyebrow" style="margin:0;">EVALS</span><span class="eyebrow" style="margin:0;">DEPLOYMENTS</span></div>
+  <div class="row"><span class="tag">inline</span><span>Set <code>LANGCHAIN_TRACING_V2=true</code> to enable.</span></div>
+  <pre><code>from langchain.chat_models import init_chat_model
+model = init_chat_model("gpt-5", temperature=0)
+response = model.invoke("Hello, world.")</code></pre>
+</body>
+</html>

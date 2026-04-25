@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Card</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 22px 32px; display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 10px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+  h4 { font-size: 18px; margin: 0 0 6px; letter-spacing: -.015em; font-weight: 500; }
+  p { font-size: 13px; color: var(--ink-2); margin: 0; line-height: 1.5; }
+  .meta { display:flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+  .accent-card { background: var(--accent-pollen); border-color: transparent; }
+  .accent-card .eyebrow { color: rgba(20,20,15,.6); }
+  .accent-card p { color: rgba(20,20,15,.75); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="eyebrow">OBSERVABILITY</div>
+    <h4>Trace every run</h4>
+    <p>See the full call graph of your LLM app, with latency, tokens and cost on every step.</p>
+    <div class="meta"><span>v2.4</span><span>→</span></div>
+  </div>
+  <div class="card accent-card">
+    <div class="eyebrow">FEATURED</div>
+    <h4>Hosted LangGraph</h4>
+    <p>One-click deploys for your stateful agent graphs. Built-in checkpointing.</p>
+    <div class="meta" style="border-color: rgba(20,20,15,.15)"><span>NEW</span><span>→</span></div>
+  </div>
+</body>
+</html>

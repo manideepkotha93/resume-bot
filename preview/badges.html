@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Badges & chips</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { padding: 24px 32px; display:flex; flex-direction: column; gap: 14px; }
+  .row { display:flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .lbl { font-family: var(--font-mono); font-size: 10px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .08em; width: 90px; }
+  .badge {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    padding: 3px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 999px; }
+  .neutral { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--border); }
+  .success { background: rgba(45,106,79,0.10); color: #1F4D38; }
+  .warning { background: rgba(184,134,11,0.10); color: #7a5908; }
+  .danger  { background: rgba(178,58,42,0.10); color: #8A2B1F; }
+  .info    { background: rgba(74,111,165,0.10); color: #345080; }
+  .filter  { background: var(--surface); border: 1px solid var(--border-2); color: var(--ink); padding: 5px 12px; font-family: var(--font-body); font-size: 12px; }
+  .filter.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="row"><span class="lbl">status</span>
+    <span class="badge success"><span class="dot" style="background:#2D6A4F"></span>Passed</span>
+    <span class="badge warning"><span class="dot" style="background:#B8860B"></span>Slow</span>
+    <span class="badge danger"><span class="dot" style="background:#B23A2A"></span>Failed</span>
+    <span class="badge info"><span class="dot" style="background:#4A6FA5"></span>Pending</span>
+    <span class="badge neutral">Draft</span>
+  </div>
+  <div class="row"><span class="lbl">metric</span>
+    <span class="badge neutral">v0.3.21</span>
+    <span class="badge neutral">482 runs</span>
+    <span class="badge neutral">p50 1.2s</span>
+    <span class="badge neutral">$0.0042</span>
+  </div>
+  <div class="row"><span class="lbl">filter</span>
+    <span class="badge filter active">All</span>
+    <span class="badge filter">Errors</span>
+    <span class="badge filter">Latency &gt; 2s</span>
+    <span class="badge filter">Last 24h</span>
+  </div>
+</body>
+</html>
